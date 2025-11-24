@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园二手交易平台</title>
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            max-width: 480px;
+            margin: 0 auto;
+            position: relative;
+            min-height: 100vh;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* 通用样式 */
+        .container {
+            padding: 15px;
+            padding-bottom: 70px; /* 为底部导航留空间 */
+        }
+        
+        .btn {
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .btn-secondary {
+            background-color: #f8f9fa;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+        
+        .btn-block {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        /* 底部导航 */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 480px;
+            margin: 0 auto;
+            display: flex;
+            background: white;
+            border-top: 1px solid #eee;
+            padding: 8px 0;
+            z-index: 100;
+        }
+        
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 5px;
+            font-size: 12px;
+            color: #999;
+            cursor: pointer;
+        }
+        
+        .nav-item.active {
+            color: #3498db;
+        }
+        
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 3px;
+        }
+        
+        /* 登录界面 */
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .slogan {
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+        
+        .login-methods {
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        .login-method {
+            margin-bottom: 15px;
+        }
+        
+        .login-links {
+            margin-top: 30px;
+            font-size: 14px;
+        }
+        
+        .login-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        
+        /* 首页样式 */
+        .search-bar {
+            display: flex;
+            margin-bottom: 15px;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        .filter-btn {
+            background: none;
+            border: none;
+            font-size: 18px;
+            margin-left: 10px;
+            color: #3498db;
+            cursor: pointer;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .product-img {
+            width: 100%;
+            height: 120px;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+        
+        .product-info {
+            padding: 10px;
+        }
+        
+        .product-name {
+            font-size: 14px;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .product-price {
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .product-location {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+        
+        /* 分类界面 */
+        .category-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
+        .category-item {
+            background: white;
+            border-radius: 8px;
+            padding: 15px 10px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+        }
+        
+        .category-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: #3498db;
+        }
+        
+        /* 发布界面 */
+        .upload-area {
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .form-textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        
+        /* 商品详情界面 */
+        .product-gallery {
+            position: relative;
+            height: 300px;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+        
+        .product-details {
+            padding: 15px;
+        }
+        
+        .product-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .product-price-large {
+            font-size: 22px;
+            color: #e74c3c;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .seller-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .seller-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #3498db;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .action-buttons .btn {
+            flex: 1;
+        }
+        
+        /* 消息界面 */
+        .message-tabs {
+            display: flex;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 15px;
+        }
+        
+        .message-tab {
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+        
+        .message-tab.active {
+            border-bottom: 2px solid #3498db;
+            color: #3498db;
+        }
+        
+        .message-list {
+            list-style: none;
+        }
+        
+        .message-item {
+            display: flex;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+        
+        .message-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #eee;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .message-content {
+            flex: 1;
+        }
+        
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .message-sender {
+            font-weight: bold;
+        }
+        
+        .message-time {
+            color: #999;
+            font-size: 12px;
+        }
+        
+        .message-preview {
+            color: #666;
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        /* 个人中心 */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .profile-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: #3498db;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-right: 15px;
+        }
+        
+        .profile-info {
+            flex: 1;
+        }
+        
+        .profile-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .profile-id {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .profile-credit {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .credit-score {
+            font-size: 24px;
+            font-weight: bold;
+            color: #3498db;
+            margin-right: 10px;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
+        .menu-item {
+            background: white;
+            border-radius: 8px;
+            padding: 15px 10px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+        }
+        
+        .menu-icon {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: #3498db;
+        }
+    </style>
+</head>
+<body>
+    <!-- 登录界面 -->
+    <div id="login-screen" class="login-container">
+        <div class="logo">校园二手</div>
+        <div class="slogan">让闲置流转，让资源循环</div>
+        
+        <div class="login-methods">
+            <button class="btn btn-primary btn-block login-method" onclick="login()">学号+密码登录</button>
+            <button class="btn btn-secondary btn-block login-method">校园卡扫码登录</button>
+            <button class="btn btn-secondary btn-block login-method">微信/QQ快捷登录</button>
+        </div>
+        
+        <div class="login-links">
+            <a href="#">忘记密码</a>
+            <a href="#">注册账号</a>
+        </div>
+    </div>
+    
+    <!-- 主应用界面 -->
+    <div id="main-app" class="hidden">
+        <!-- 首页 -->
+        <div id="home-screen" class="container">
+            <div class="search-bar">
+                <input type="text" class="search-input" placeholder="搜索教材、电子数码、宿舍好物...">
+                <button class="filter-btn">筛选</button>
+            </div>
+            
+            <div class="product-grid">
+                <div class="product-card" onclick="showProductDetail()">
+                    <div class="product-img">商品图片</div>
+                    <div class="product-info">
+                        <div class="product-name">高等数学教材（第九版）</div>
+                        <div class="product-price">¥25</div>
+                        <div class="product-location">东区宿舍</div>
+                    </div>
+                </div>
+                
+                <div class="product-card" onclick="showProductDetail()">
+                    <div class="product-img">商品图片</div>
+                    <div class="product-info">
+                        <div class="product-name">苹果AirPods Pro</div>
+                        <div class="product-price">¥850</div>
+                        <div class="product-location">西区宿舍</div>
+                    </div>
+                </div>
+                
+                <div class="product-card" onclick="showProductDetail()">
+                    <div class="product-img">商品图片</div>
+                    <div class="product-info">
+                        <div class="product-name">宿舍用收纳箱</div>
+                        <div class="product-price">¥15</div>
+                        <div class="product-location">南区宿舍</div>
+                    </div>
+                </div>
+                
+                <div class="product-card" onclick="showProductDetail()">
+                    <div class="product-img">商品图片</div>
+                    <div class="product-info">
+                        <div class="product-name">Java编程思想</div>
+                        <div class="product-price">¥30</div>
+                        <div class="product-location">北区宿舍</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 分类界面 -->
+        <div id="category-screen" class="container hidden">
+            <div class="category-list">
+                <div class="category-item" onclick="showCategoryItems('教材教辅')">
+                    <div class="category-icon">📚</div>
+                    <div>教材教辅</div>
+                </div>
+                
+                <div class="category-item" onclick="showCategoryItems('电子数码')">
+                    <div class="category-icon">📱</div>
+                    <div>电子数码</div>
+                </div>
+                
+                <div class="category-item" onclick="showCategoryItems('宿舍好物')">
+                    <div class="category-icon">🛏️</div>
+                    <div>宿舍好物</div>
+                </div>
+                
+                <div class="category-item" onclick="showCategoryItems('服饰鞋包')">
+                    <div class="category-icon">👕</div>
+                    <div>服饰鞋包</div>
+                </div>
+                
+                <div class="category-item" onclick="showCategoryItems('运动器材')">
+                    <div class="category-icon">⚽</div>
+                    <div>运动器材</div>
+                </div>
+                
+                <div class="category-item" onclick="showCategoryItems('兴趣装备')">
+                    <div class="category-icon">🎸</div>
+                    <div>兴趣装备</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 发布界面 -->
+        <div id="publish-screen" class="container hidden">
+            <div class="upload-area">
+                <div>点击上传图片（最多5张）</div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">物品名称</label>
+                <input type="text" class="form-input" placeholder="请输入物品名称">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">物品描述</label>
+                <textarea class="form-textarea" placeholder="请描述物品的新旧程度、使用时长、是否有瑕疵等"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">价格</label>
+                <input type="number" class="form-input" placeholder="请输入价格">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">分类</label>
+                <select class="form-select">
+                    <option>选择分类</option>
+                    <option>教材教辅</option>
+                    <option>电子数码</option>
+                    <option>宿舍好物</option>
+                    <option>服饰鞋包</option>
+                    <option>运动器材</option>
+                    <option>兴趣装备</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">自提地点</label>
+                <input type="text" class="form-input" placeholder="默认卖家宿舍区，可手动修改">
+            </div>
+            
+            <button class="btn btn-primary btn-block" onclick="publishItem()">发布商品</button>
+        </div>
+        
+        <!-- 商品详情界面 -->
+        <div id="product-detail-screen" class="hidden">
+            <div class="product-gallery">
+                商品图片展示区
+            </div>
+            
+            <div class="product-details">
+                <div class="product-title">高等数学教材（第九版）</div>
+                <div class="product-price-large">¥25</div>
+                
+                <div class="seller-info">
+                    <div class="seller-avatar">学</div>
+                    <div>
+                        <div>大三 · 计算机科学</div>
+                        <div>东区宿舍</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>商品描述</h3>
+                    <p>教材九成新，仅使用一学期，无笔记无划痕，附带课后习题答案。</p>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-secondary">我要砍价</button>
+                    <button class="btn btn-primary">立即购买</button>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-secondary">收藏商品</button>
+                    <button class="btn btn-secondary">联系卖家</button>
+                </div>
+                
+                <div class="card">
+                    <h3>同类推荐</h3>
+                    <div>线性代数教材、概率论教材...</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 消息界面 -->
+        <div id="message-screen" class="container hidden">
+            <div class="message-tabs">
+                <div class="message-tab active" onclick="switchMessageTab('chat')">聊天消息</div>
+                <div class="message-tab" onclick="switchMessageTab('system')">系统消息</div>
+            </div>
+            
+            <ul class="message-list" id="chat-messages">
+                <li class="message-item" onclick="openChat()">
+                    <div class="message-avatar">张</div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <div class="message-sender">张三同学</div>
+                            <div class="message-time">10:30</div>
+                        </div>
+                        <div class="message-preview">你好，请问教材还在吗？可以便宜点吗？</div>
+                    </div>
+                </li>
+                
+                <li class="message-item" onclick="openChat()">
+                    <div class="message-avatar">李</div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <div class="message-sender">李四同学</div>
+                            <div class="message-time">昨天</div>
+                        </div>
+                        <div class="message-preview">明天下午可以自提吗？</div>
+                    </div>
+                </li>
+            </ul>
+            
+            <ul class="message-list hidden" id="system-messages">
+                <li class="message-item">
+                    <div class="message-avatar">系</div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <div class="message-sender">系统通知</div>
+                            <div class="message-time">2023-11-05</div>
+                        </div>
+                        <div class="message-preview">您的商品"高数教材"已成功发布</div>
+                    </div>
+                </li>
+                
+                <li class="message-item">
+                    <div class="message-avatar">系</div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <div class="message-sender">系统通知</div>
+                            <div class="message-time">2023-11-01</div>
+                        </div>
+                        <div class="message-preview">您的账号已完成实名认证</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- 个人中心 -->
+        <div id="profile-screen" class="container hidden">
+            <div class="profile-header">
+                <div class="profile-avatar">学</div>
+                <div class="profile-info">
+                    <div class="profile-name">张三同学</div>
+                    <div class="profile-id">学号：2021****1234</div>
+                </div>
+            </div>
+            
+            <div class="profile-credit">
+                <div class="credit-score">95</div>
+                <div>信用分</div>
+            </div>
+            
+            <div class="menu-grid">
+                <div class="menu-item" onclick="showMyItems()">
+                    <div class="menu-icon">📦</div>
+                    <div>我的发布</div>
+                </div>
+                
+                <div class="menu-item" onclick="showMyFavorites()">
+                    <div class="menu-icon">❤️</div>
+                    <div>我的收藏</div>
+                </div>
+                
+                <div class="menu-item" onclick="showMyOrders()">
+                    <div class="menu-icon">📝</div>
+                    <div>我的订单</div>
+                </div>
+                
+                <div class="menu-item" onclick="showMyReviews()">
+                    <div class="menu-icon">⭐</div>
+                    <div>交易评价</div>
+                </div>
+                
+                <div class="menu-item" onclick="showCreditDetails()">
+                    <div class="menu-icon">🔒</div>
+                    <div>信用管理</div>
+                </div>
+                
+                <div class="menu-item" onclick="showSettings()">
+                    <div class="menu-icon">⚙️</div>
+                    <div>设置</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 底部导航 -->
+        <div class="bottom-nav">
+            <div class="nav-item active" onclick="switchScreen('home-screen')">
+                <div class="nav-icon">🏠</div>
+                <div>首页</div>
+            </div>
+            
+            <div class="nav-item" onclick="switchScreen('category-screen')">
+                <div class="nav-icon">📂</div>
+                <div>分类</div>
+            </div>
+            
+            <div class="nav-item" onclick="switchScreen('publish-screen')">
+                <div class="nav-icon">➕</div>
+                <div>发布</div>
+            </div>
+            
+            <div class="nav-item" onclick="switchScreen('message-screen')">
+                <div class="nav-icon">💬</div>
+                <div>消息</div>
+            </div>
+            
+            <div class="nav-item" onclick="switchScreen('profile-screen')">
+                <div class="nav-icon">👤</div>
+                <div>我的</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 界面切换功能
+        function switchScreen(screenId) {
+            // 隐藏所有界面
+            document.querySelectorAll('#main-app > div').forEach(screen => {
+                screen.classList.add('hidden');
+            });
+            
+            // 显示目标界面
+            document.getElementById(screenId).classList.remove('hidden');
+            
+            // 更新底部导航激活状态
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // 根据界面ID设置对应的导航项为激活状态
+            const navMap = {
+                'home-screen': 0,
+                'category-screen': 1,
+                'publish-screen': 2,
+                'message-screen': 3,
+                'profile-screen': 4
+            };
+            
+            if (navMap[screenId] !== undefined) {
+                document.querySelectorAll('.nav-item')[navMap[screenId]].classList.add('active');
+            }
+        }
+        
+        // 登录功能
+        function login() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+            switchScreen('home-screen');
+        }
+        
+        // 显示商品详情
+        function showProductDetail() {
+            switchScreen('product-detail-screen');
+        }
+        
+        // 发布商品
+        function publishItem() {
+            alert('商品发布成功！');
+            switchScreen('home-screen');
+        }
+        
+        // 显示分类商品
+        function showCategoryItems(category) {
+            alert(`显示${category}分类的商品`);
+        }
+        
+        // 切换消息标签
+        function switchMessageTab(tab) {
+            if (tab === 'chat') {
+                document.getElementById('chat-messages').classList.remove('hidden');
+                document.getElementById('system-messages').classList.add('hidden');
+                document.querySelectorAll('.message-tab')[0].classList.add('active');
+                document.querySelectorAll('.message-tab')[1].classList.remove('active');
+            } else {
+                document.getElementById('chat-messages').classList.add('hidden');
+                document.getElementById('system-messages').classList.remove('hidden');
+                document.querySelectorAll('.message-tab')[0].classList.remove('active');
+                document.querySelectorAll('.message-tab')[1].classList.add('active');
+            }
+        }
+        
+        // 打开聊天
+        function openChat() {
+            alert('打开聊天窗口');
+        }
+        
+        // 个人中心功能
+        function showMyItems() {
+            alert('显示我的发布');
+        }
+        
+        function showMyFavorites() {
+            alert('显示我的收藏');
+        }
+        
+        function showMyOrders() {
+            alert('显示我的订单');
+        }
+        
+        function showMyReviews() {
+            alert('显示交易评价');
+        }
+        
+        function showCreditDetails() {
+            alert('显示信用管理');
+        }
+        
+        function showSettings() {
+            alert('显示设置');
+        }
+    </script>
+</body>
+</html>

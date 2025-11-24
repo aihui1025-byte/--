@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园二手交易平台</title>
+    <script src="https://cdn.tailwindcss.com/3.3.3"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        
+        .blue-primary {
+            color: #2563eb;
+        }
+        
+        .bg-blue-primary {
+            background-color: #2563eb;
+        }
+        
+        .border-blue-primary {
+            border-color: #2563eb;
+        }
+        
+        .shadow-card {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        .shadow-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .shadow-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .nav-item {
+            position: relative;
+        }
+        
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background-color: #2563eb;
+            border-radius: 3px;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-up {
+            animation: slideUp 0.3s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        
+        .image-upload-preview {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #cbd5e1;
+        }
+        
+        .image-upload-preview.has-image {
+            border: 2px solid #2563eb;
+        }
+        
+        .image-upload-preview .remove-image {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 20px;
+            height: 20px;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        
+        .scroll-hidden::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .scroll-hidden {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .input-focus:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 登录界面 -->
+    <div id="login-page" class="min-h-screen flex flex-col">
+        <div class="flex-1 flex flex-col items-center justify-center p-4">
+            <div class="w-full max-w-md">
+                <div class="text-center mb-10">
+                    <div class="w-20 h-20 bg-blue-primary rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-recycle text-white text-4xl"></i>
+                    </div>
+                    <h1 class="text-3xl font-bold blue-primary">校园二手交易</h1>
+                    <p class="text-gray-500 mt-2">"让闲置流转，让资源循环"</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-card p-6">
+                    <h2 class="text-xl font-semibold mb-6 text-center">欢迎登录</h2>
+                    
+                    <div class="space-y-4 mb-6">
+                        <div class="relative">
+                            <input type="text" placeholder="请输入学号/手机号" class="w-full px-4 py-3 rounded-lg border border-gray-300 input-focus outline-none transition-all">
+                            <i class="fas fa-user absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        </div>
+                        
+                        <div class="relative">
+                            <input type="password" placeholder="请输入密码" class="w-full px-4 py-3 rounded-lg border border-gray-300 input-focus outline-none transition-all">
+                            <i class="fas fa-lock absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" class="form-checkbox text-blue-primary rounded">
+                                <span class="ml-2 text-sm text-gray-600">记住我</span>
+                            </label>
+                            <a href="#" class="text-sm text-blue-primary">忘记密码?</a>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-blue-primary text-white py-3 rounded-lg font-medium transition-all hover:bg-blue-600 mb-6">
+                        登录
+                    </button>
+                    
+                    <div class="text-center mb-4">
+                        <span class="text-gray-500 text-sm">其他登录方式</span>
+                    </div>
+                    
+                    <div class="flex justify-center space-x-8">
+                        <button class="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center transition-all hover:border-blue-primary hover:text-blue-primary">
+                            <i class="fab fa-weixin text-xl"></i>
+                        </button>
+                        <button class="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center transition-all hover:border-blue-primary hover:text-blue-primary">
+                            <i class="fab fa-qq text-xl"></i>
+                        </button>
+                        <button class="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center transition-all hover:border-blue-primary hover:text-blue-primary">
+                            <i class="fas fa-mobile-alt text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-6">
+                    <p class="text-gray-500 text-sm">
+                        还没有账号? <a href="#" class="text-blue-primary font-medium">立即注册</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主内容区域 -->
+    <div id="main-content" class="hidden min-h-screen flex flex-col">
+        <!-- 顶部搜索栏 -->
+        <header class="sticky top-0 bg-white shadow-sm z-10">
+            <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="text-blue-primary font-bold text-xl mr-6">校园二手</div>
+                    <div class="relative flex-1 max-w-md">
+                        <input type="text" placeholder="搜索教材、电子产品等" class="w-full pl-10 pr-4 py-2 rounded-full border border-gray-300 input-focus outline-none text-sm">
+                        <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-600 hover:text-blue-primary transition-colors">
+                        <i class="fas fa-bell text-xl"></i>
+                    </button>
+                    <button class="text-gray-600 hover:text-blue-primary transition-colors">
+                        <i class="fas fa-user-circle text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 内容区域 -->
+        <div class="flex-1 overflow-auto">
+            <!-- 首页 -->
+            <div id="home-page" class="container mx-auto px-4 py-6">
+                <!-- 轮播图 -->
+                <div class="relative w-full h-40 md:h-64 rounded-xl overflow-hidden mb-6">
+                    <img src="https://s.coze.cn/image/OH3J3k9MQJ0/" alt="校园二手交易活动" class="w-full h-full object-cover">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/50 to-transparent p-4">
+                        <h3 class="text-white font-semibold">新学期二手书交易节</h3>
+                        <p class="text-white/80 text-sm">低价购买，环保又省钱</p>
+                    </div>
+                </div>
+                
+                <!-- 分类导航 -->
+                <div class="grid grid-cols-5 gap-4 mb-8">
+                    <div class="flex flex-col items-center">
+                        <div class="w-14 h-14 rounded-full bg-blue-50 flex items-center justify-center mb-2">
+                            <i class="fas fa-book text-blue-primary text-xl"></i>
+                        </div>
+                        <span class="text-xs">教材教辅</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-14 h-14 rounded-full bg-blue-50 flex items-center justify-center mb-2">
+                            <i class="fas fa-mobile-alt text-blue-primary text-xl"></i>
+                        </div>
+                        <span class="text-xs">电子数码</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-14 h-14 rounded-full bg-blue-50 flex items-center justify-center mb-2">
+                            <i class="fas fa-tshirt text-blue-primary text-xl"></i>
+                        </div>
+                        <span class="text-xs">服饰鞋包</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-14 h-14 rounded-full bg-blue-50 flex items-center justify-center mb-2">
+                            <i class="fas fa-utensils text-blue-primary text-xl"></i>
+                        </div>
+                        <span class="text-xs">生活家居</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-14 h-14 rounded-full bg-blue-50 flex items-center justify-center mb-2">
+                            <i class="fas fa-ellipsis-h text-blue-primary text-xl"></i>
+                        </div>
+                        <span class="text-xs">更多分类</span>
+                    </div>
+                </div>
+                
+                <!-- 筛选栏 -->
+                <div class="bg-white rounded-xl shadow-card p-4 mb-6">
+                    <div class="flex justify-between items-center">
+                        <div class="flex space-x-6">
+                            <button class="flex items-center text-sm text-blue-primary">
+                                <span>综合排序</span>
+                                <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                            </button>
+                            <button class="flex items-center text-sm text-gray-600">
+                                <span>价格</span>
+                                <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                            </button>
+                            <button class="flex items-center text-sm text-gray-600">
+                                <span>最新发布</span>
+                                <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                            </button>
+                        </div>
+                        <button class="flex items-center text-sm text-gray-600">
+                            <i class="fas fa-filter mr-1"></i>
+                            <span>筛选</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 商品流 -->
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <!-- 商品卡片1 -->
+                    <div class="bg-white rounded-xl shadow-card overflow-hidden shadow-hover">
+                        <div class="relative h-40">
+                            <img src="https://s.coze.cn/image/_HpGvdyvxo8/" alt="大学物理教材" class="w-full h-full object-cover">
+                            <div class="absolute top-2 right-2 bg-white/80 text-xs px-2 py-1 rounded-full">
+                                教材教辅
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="font-medium text-sm mb-1 line-clamp-2">大学物理上下册 第二版 九成新 无笔记</h3>
+                            <div class="flex items-center mb-2">
+                                <span class="text-xs bg-blue-50 text-blue-primary px-2 py-0.5 rounded">校内交易</span>
+                                <span class="text-xs text-gray-500 ml-2">3小时前</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-blue-primary font-semibold">¥80</span>
+                                <span class="text-xs text-gray-500">已浏览 128</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 商品卡片2 -->
+                    <div class="bg-white rounded-xl shadow-card overflow-hidden shadow-hover">
+                        <div class="relative h-40">
+                            <img src="https://s.coze.cn/image/i_kc8es1u3E/" alt="笔记本电脑" class="w-full h-full object-cover">
+                            <div class="absolute top-2 right-2 bg-white/80 text-xs px-2 py-1 rounded-full">
+                                电子数码
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="font-medium text-sm mb-1 line-clamp-2">联想小新Pro16 2023款 16G内存 512G固态 无磕碰</h3>
+                            <div class="flex items-center mb-2">
+                                <span class="text-xs bg-blue-50 text-blue-primary px-2 py-0.5 rounded">校内交易</span>
+                                <span class="text-xs text-gray-500 ml-2">昨天</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-blue-primary font-semibold">¥4500</span>
+                                <span class="text-xs text-gray-500">已浏览 342</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 商品卡片3 -->
+                    <div class="bg-white rounded-xl shadow-card overflow-hidden shadow-hover">
+                        <div class="relative h-40">
+                            <img src="https://s.coze.cn/image/7CCYnWeGxxc/" alt="篮球鞋" class="w-full h-full object-cover">
+                            <div class="absolute top-2 right-2 bg-white/80 text-xs px-2 py-1 rounded-full">
+                                服饰鞋包
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="font-medium text-sm mb-1 line-clamp-2">Nike Air Jordan 1 芝加哥 42码 八成新 正品保证</h3>
+                            <div class="flex items-center mb-2">
+                                <span class="text-xs bg-blue-50 text-blue-primary px-2 py-0.5 rounded">校内交易</span>
+                                <span class="text-xs text-gray-500 ml-2">2天前</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-blue-primary font-semibold">¥799</span>
+                                <span class="text-xs text-gray-500">已浏览 205</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 商品卡片4 -->
+                    <div class="bg-white rounded-xl shadow-card overflow-hidden shadow-hover">
+                        <div class="relative h-40">
+                            <img src="https://s.coze.cn/image/pTR6LRgsmJg/" alt="咖啡机" class="w-full h-full object-cover">
+                            <div class="absolute top-2 right-2 bg-white/80 text-xs px-2 py-1 rounded-full">
+                                生活家居
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="font-medium text-sm mb-1 line-clamp-2">德龙咖啡机 家用全自动 意式浓缩 九成新 送咖啡豆</h3>
+                            <div class="flex items-center mb-2">
+                                <span class="text-xs bg-blue-50 text-blue-primary px-2 py-0.5 rounded">校内交易</span>
+                                <span class="text-xs text-gray-500 ml-2">3天前</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-blue-primary font-semibold">¥1200</span>
+                                <span class="text-xs text-gray-500">已浏览 98</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 商品卡片5 -->
+                    <div class="bg-white rounded-xl shadow-card overflow-hidden shadow-hover">
+                        <div class="relative h-40">
+                            <img src="https://s.coze.cn/image/_0WPIWfxWlY/" alt="考研资料" class="w-full h-full object-cover">
+                            <div class="absolute top-2 right-2 bg-white/80 text-xs px-2 py-1 rounded-full">
+                                教材教辅
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="font-medium text-sm mb-1 line-clamp-2">2024考研政治全套资料 肖秀荣1000题+精讲精练 带笔记</h3>
+                            <div class="flex items-center mb-2">
+                                <span class="text-xs bg-blue-50 text-blue-primary px-2 py-0.5 rounded">校内交易</span>
+                                <span class="text-xs text-gray-500 ml-2">4天前</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-blue-primary font-semibold">¥50</span>
+                                <span class="text-xs text-gray-500">已浏览 156</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 商品卡片6 -->
+                    <div class="bg-white rounded-xl shadow-card overflow-hidden shadow-hover">
+                        <div class="relative h-40">
+                            <img src="https://s.coze.cn/image/oGnUXU4hyPY/" alt="耳机" class="w-full h-full object-cover">
+                            <div class="absolute top-2 right-2 bg-white/80 text-xs px-2 py-1 rounded-full">
+                                电子数码
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="font-medium text-sm mb-1 line-clamp-2">Sony WH-1000XM5 无线降噪耳机 几乎全新 带发票</h3>
+                            <div class="flex items-center mb-2">
+                                <span class="text-xs bg-blue-50 text-blue-primary px-2 py-0.5 rounded">校内交易</span>
+                                <span class="text-xs text-gray-500 ml-2">5天前</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-blue-primary font-semibold">¥2000</span>
+                                <span class="text-xs text-gray-500">已浏览 213</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 商品卡片7 -->
+                    <div class="bg-white rounded-xl shadow-card overflow-hidden shadow-hover">
+                        <div class="relative h-40">
+                            <img src="https://s.coze.cn/image/iPYsPZ8VYog/" alt="吉他" class="w-full h-full object-cover">
+                            <div class="absolute top-2 right-2 bg-white/80 text-xs px-2 py-1 rounded-full">
+                                乐器
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="font-medium text-sm mb-1 line-clamp-2">雅马哈F310民谣吉他 41寸 原木色 送琴包 调音器</h3>
+                            <div class="flex items-center mb-2">
+                                <span class="text-xs bg-blue-50 text-blue-primary px-2 py-0.5 rounded">校内交易</span>
+                                <span class="text-xs text-gray-500 ml-2">一周前</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-blue-primary font-semibold">¥650</span>
+                                <span class="text-xs text-gray-500">已浏览 178</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 商品卡片8 -->
+                    <div class="bg-white rounded-xl shadow-card overflow-hidden shadow-hover">
+                        <div class="relative h-40">
+                            <img src="https://s.coze.cn/image/KGusbNVHlcw/" alt="羽毛球拍" class="w-full h-full object-cover">
+                            <div class="absolute top-2 right-2 bg-white/80 text-xs px-2 py-1 rounded-full">
+                                运动器材
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <h3 class="font-medium text-sm mb-1 line-clamp-2">尤尼克斯VTZF2羽毛球拍 4U 攻防兼备 送球包</h3>
+                            <div class="flex items-center mb-2">
+                                <span class="text-xs bg-blue-50 text-blue-primary px-2 py-0.5 rounded">校内交易</span>
+                                <span class="text-xs text-gray-500 ml-2">一周前</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-blue-primary font-semibold">¥380</span>
+                                <span class="text-xs text-gray-500">已浏览 142</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 加载更多 -->
+                <div class="text-center mt-8 mb-4">
+                    <button class="px-6 py-2 border border-gray-300 rounded-full text-gray-600 text-sm hover:border-blue-primary hover:text-blue-primary transition-colors">
+                        加载更多 <i class="fas fa-chevron-down ml-1"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 分类界面 -->
+            <div id="category-page" class="hidden container mx-auto px-4 py-6">
+                <div class="bg-white rounded-xl shadow-card p-4 mb-6">
+                    <h2 class="text-lg font-semibold mb-4">商品分类</h2>
+                    <div class="grid grid-cols-3 gap-6">
+                        <!-- 教材教辅 -->
+                        <div class="flex flex-col items-center shadow-hover">
+                            <div class="w-20 h-20 rounded-full bg-blue-50 flex items-center justify-center mb-3">
+                                <i class="fas fa-book text-blue-primary text-2xl"></i>
+                            </div>
+                            <span class="text-sm">教材教辅</span>
+                        </div>
+                        
+                        <!-- 电子数码 -->
+                        <div class="flex flex-col items-center shadow-hover">
+                            <div class="w-20 h-20 rounded-full bg-blue-50 flex items-center justify-center mb-3">
+                                <i class="fas fa-mobile-alt text-blue-primary text-2xl"></i>
+                            </div>
+                            <span class="text-sm">电子数码</span>
+                        </div>
+                        
+                        <!-- 服饰鞋包 -->
+                        <div class="flex flex-col items-center shadow-hover">
+                            <div class="w-20 h-20 rounded-full bg-blue-50 flex items-center justify-center mb-3">
+                                <i class="fas fa-tshirt text-blue-primary text-2xl"></i>
+                            </div>
+                            <span class="text-sm">服饰鞋包</span>
+                        </div>
+                        
+                        <!-- 生活家居 -->
+                        <div class="flex flex-col items-center shadow-hover">
+                            <div class="w-20 h-20 rounded-full bg-blue-50 flex items-center justify-center mb-3">
+                                <i class="fas fa-utensils text-blue-primary text-2xl"></i>
+                            </div>
+                            <span class="text-sm">生活家居</span>
+                        </div>
+                        
+                        <!-- 运动器材 -->
+                        <div class="flex flex-col items-center shadow-hover">
+                            <div class="w-20 h-20 rounded-full bg-blue-50 flex items-center justify-center mb-3">
+                                <i class="fas fa-running text-blue-primary text-2xl"></i>
+                            </div>
+                            <span class="text-sm">运动器材</span>
+                        </div>
+                        
+                        <!-- 乐器 -->
+                        <div class="flex flex-col items-center shadow-hover">
+                            <div class="w-20 h-20 rounded-full bg-blue-50 flex items-center justify-center mb-3">
+                                <i class="fas fa-guitar text-blue-primary text-2xl"></i>
+                            </div>
+                            <span class="text-sm">乐器</span>
+                        </div>
+                        
+                        <!-- 美妆个护 -->
+                        <div class="flex flex-col items-center shadow-hover">
+                            <div class="w-20 h-20 rounded-full bg-blue-50 flex items-center justify-center mb-3">
+                                <i class="fas fa-pump-soap text-blue-primary text-2xl"></i>
+                            </div>
+                            <span class="text-sm">美妆个护</span>
+                        </div>
+                        
+                        <!-- 图书音像 -->
+                        <div class="flex flex-col items-center shadow-hover">
+                            <div class="w-20 h-20 rounded-full bg-blue-50 flex items-center justify-center mb-3">
+                                <i class="fas fa-compact-disc text-blue-primary text-2xl"></i>
+                            </div>
+                            <span class="text-sm">图书音像</span>
+                        </div>
+                        
+                        <!-- 其他 -->
+                        <div class="flex flex-col items-center shadow-hover">
+                            <div class="w-20 h-20 rounded-full bg-blue-50 flex items-center justify-center mb-3">
+                                <i class="fas fa-ellipsis-h text-blue-primary text-2xl"></i>
+                            </div>
+                            <span class="text-sm">其他</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 热门分类推荐 -->
+                <div class="mb-6">
+                    <h2 class="text-lg font-semibold mb-4">热门分类推荐</h2>
+                    <div class="bg-white rounded-xl shadow-card overflow-hidden">
+                        <div class="p-4 border-b border-gray-100">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center mr-3">
+                                    <i class="fas fa-book text-blue-primary"></i>
+                                </div>
+                                <h3 class="font-medium">教材教辅</h3>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 p-4">
+                            <div class="bg-gray-50 rounded-lg p-3 text-center shadow-hover">
+                                <span class="text-sm">考研资料</span>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-3 text-center shadow-hover">
+                                <span class="text-sm">专业课教材</span>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-3 text-center shadow-hover">
+                                <span class="text-sm">英语四六级</span>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-3 text-center shadow-hover">
+                                <span class="text-sm">计算机等级</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 电子数码分类推荐 -->
+                <div class="mb-6">
+                    <div class="bg-white rounded-xl shadow-card overflow-hidden">
+                        <div class="p-4 border-b border-gray-100">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center mr-3">
+                                    <i class="fas fa-mobile-alt text-blue-primary"></i>
+                                </div>
+                                <h3 class="font-medium">电子数码</h3>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 p-4">
+                            <div class="bg-gray-50 rounded-lg p-3 text-center shadow-hover">
+                                <span class="text-sm">笔记本电脑</span>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-3 text-center shadow-hover">
+                                <span class="text-sm">手机</span>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-3 text-center shadow-hover">
+                                <span class="text-sm">耳机</span>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-3 text-center shadow-hover">
+                                <span class="text-sm">相机</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 发布界面 -->
+            <div id="publish-page" class="hidden container mx-auto px-4 py-6">
+                <div class="bg-white rounded-xl shadow-card p-6 mb-6">
+                    <h2 class="text-lg font-semibold mb-6">发布商品</h2>
+                    
+                    <!-- 图片上传 -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">上传商品图片 <span class="text-red-500">*</span></label>
+                        <div class="flex space-x-4">
+                            <div class="image-upload-preview cursor-pointer">
+                                <input type="file" class="hidden" accept="image/*">
+                                <i class="fas fa-plus text-gray-400"></i>
+                            </div>
+                            <div class="image-upload-preview cursor-pointer">
+                                <input type="file" class="hidden" accept="image/*">
+                                <i class="fas fa-plus text-gray-400"></i>
+                            </div>
+                            <div class="image-upload-preview cursor-pointer">
+                                <input type="file" class="hidden" accept="image/*">
+                                <i class="fas fa-plus text-gray-400"></i>
+                            </div>
+                            <div class="image-upload-preview cursor-pointer">
+                                <input type="file" class="hidden" accept="image/*">
+                                <i class="fas fa-plus text-gray-400"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2">最多上传9张图片，第一张为封面图</p>
+                    </div>
+                    
+                    <!-- 商品信息 -->
+                    <div class="space-y-4 mb-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">商品标题 <span class="text-red-500">*</span></label>
+                            <input type="text" placeholder="请输入商品标题（2-30字）" class="w-full px-4 py-3 rounded-lg border border-gray-300 input-focus outline-none">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">商品分类 <span class="text-red-500">*</span></label>
+                            <div class="relative">
+                                <select class="w-full px-4 py-3 rounded-lg border border-gray-300 input-focus outline-none appearance-none">
+                                    <option value="">请选择商品分类</option>
+                                    <option value="1">教材教辅</option>
+                                    <option value="2">电子数码</option>
+                                    <option value="3">服饰鞋包</option>
+                                    <option value="4">生活家居</option>
+                                    <option value="5">运动器材</option>
+                                    <option value="6">乐器</option>
+                                    <option value="7">其他</option>
+                                </select>
+                                <i class="fas fa-chevron-down absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none"></i>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">新旧程度 <span class="text-red-500">*</span></label>
+                            <div class="flex space-x-4">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="condition" class="form-radio text-blue-primary">
+                                    <span class="ml-2 text-sm">全新</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="condition" class="form-radio text-blue-primary">
+                                    <span class="ml-2 text-sm">九成新</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="condition" class="form-radio text-blue-primary">
+                                    <span class="ml-2 text-sm">八成新</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="condition" class="form-radio text-blue-primary">
+                                    <span class="ml-2 text-sm">七成新</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="condition" class="form-radio text-blue-primary">
+                                    <span class="ml-2 text-sm">六成新及以下</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">商品价格 <span class="text-red-500">*</span></label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500">¥</span>
+                                <input type="number" placeholder="0.00" class="w-full pl-8 pr-4 py-3 rounded-lg border border-gray-300 input-focus outline-none">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">商品描述 <span class="text-red-500">*</span></label>
+                            <textarea rows="4" placeholder="请详细描述商品的情况，包括购买时间、使用情况、配件等信息" class="w-full px-4 py-3 rounded-lg border border-gray-300 input-focus outline-none resize-none"></textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">交易方式 <span class="text-red-500">*</span></label>
+                            <div class="flex space-x-4">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="tradeType" class="form-radio text-blue-primary">
+                                    <span class="ml-2 text-sm">校内面交</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="tradeType" class="form-radio text-blue-primary">
+                                    <span class="ml-2 text-sm">快递邮寄</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="tradeType" class="form-radio text-blue-primary">
+                                    <span class="ml-2 text-sm">均可</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 发布按钮 -->
+                    <div class="flex space-x-4">
+                        <button class="flex-1 py-3 border border-gray-300 rounded-lg text-gray-700 font-medium transition-all hover:border-gray-400">
+                            保存草稿
+                        </button>
+                        <button class="flex-1 bg-blue-primary text-white py-3 rounded-lg font-medium transition-all hover:bg-blue-600">
+                            发布商品
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 商品详情界面 -->
+            <div id="product-detail-page" class="hidden container mx-auto px-4 py-6">
+                <div class="bg-white rounded-xl shadow-card p-4 mb-6">
+                    <!-- 商品图片 -->
+                    <div class="relative h-64 md:h-80 mb-4 rounded-lg overflow-hidden">
+                        <img src="https://s.coze.cn/image/_hH07ySDiEE/" alt="大学物理教材" class="w-full h-full object-contain">
+                    </div>
+                    
+                    <!-- 商品信息 -->
+                    <div class="mb-6">
+                        <h1 class="text-xl font-semibold mb-2">大学物理上下册 第二版 九成新 无笔记</h1>
+                        <div class="flex items-center mb-4">
+                            <span class="text-blue-primary text-2xl font-bold">¥80</span>
+                            <span class="text-gray-500 text-sm ml-3">原价: ¥168</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-50 text-blue-primary text-xs px-3 py-1 rounded-full">教材教辅</span>
+                            <span class="bg-blue-50 text-blue-primary text-xs px-3 py-1 rounded-full">九成新</span>
+                            <span class="bg-blue-50 text-blue-primary text-xs px-3 py-1 rounded-full">校内交易</span>
+                            <span class="bg-blue-50 text-blue-primary text-xs px-3 py-1 rounded-full">3小时前发布</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 卖家信息 -->
+                    <div class="flex items-center justify-between mb-6 p-3 bg-gray-50 rounded-lg">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center mr-3">
+                                <i class="fas fa-user text-blue-primary"></i>
+                            </div>
+                            <div>
+                                <div class="font-medium text-sm">李同学</div>
+                                <div class="text-xs text-gray-500">物理学院</div>
+                            </div>
+                        </div>
+                        <button class="bg-blue-50 text-blue-primary px-4 py-1.5 rounded-full text-sm font-medium transition-all hover:bg-blue-100">
+                            <i class="fas fa-user-plus mr-1"></i> 关注
+                        </button>
+                    </div>
+                    
+                    <!-- 商品详情 -->
+                    <div class="mb-6">
+                        <h2 class="text-lg font-semibold mb-3">商品详情</h2>
+                        <div class="text-sm text-gray-700 space-y-3">
+                            <p>• 大学物理上下册，第二版，高等教育出版社</p>
+                            <p>• 九成新，无笔记，无破损，书页整洁</p>
+                            <p>• 适用于理工科各专业大一、大二学生</p>
+                            <p>• 购买于学校书店，原价168元，现低价出售</p>
+                            <p>• 附赠学习笔记一份（电子版）</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 交易方式 -->
+                    <div class="mb-6">
+                        <h2 class="text-lg font-semibold mb-3">交易方式</h2>
+                        <div class="flex items-center space-x-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-blue-primary mr-2"></i>
+                                <span class="text-sm">校内面交（图书馆/食堂）</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 操作按钮 -->
+                    <div class="flex space-x-4">
+                        <button class="flex-1 py-3 border border-gray-300 rounded-lg text-gray-700 font-medium transition-all hover:border-gray-400">
+                            <i class="far fa-heart mr-2"></i> 收藏
+                        </button>
+                        <button class="flex-1 bg-blue-primary text-white py-3 rounded-lg font-medium transition-all hover:bg-blue-600">
+                            <i class="fas fa-comment-dots mr-2"></i> 联系卖家
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 猜你喜欢 -->
+                <div class="mb-6">
+                    <h2 class="text-lg font-semibold mb-4">猜你喜欢</h2>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <!-- 推荐商品1 -->
+                        <div class="bg-white rounded-xl shadow-card overflow-hidden shadow-hover">
+                            <div class="relative h-32">
+                                <img src="https://s.coze.cn/image/LD4dhb2s_BE/" alt="高等数学教材" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-2">
+                                <h3 class="font-medium text-xs mb-1 line-clamp-2">高等数学上下册 同济版 九成新</h3>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-blue-primary font-semibold text-sm">¥60</span>
+                                    <span class="text-xs text-gray-500">已浏览 95</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 推荐商品2 -->
+                        <div class="bg-white rounded-xl shadow-card overflow-hidden shadow-hover">
+                            <div class="relative h-32">
+                                <img src="https://s.coze.cn/image/TpzS5y6vU6k/" alt="线性代数教材" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-2">
+                                <h3 class="font-medium text-xs mb-1 line-clamp-2">线性代数 同济版 带详细笔记</h3>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-blue-primary font-semibold text-sm">¥45</span>
+                                    <span class="text-xs text-gray-500">已浏览 78</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 推荐商品3 -->
+                        <div class="bg-white rounded-xl shadow-card overflow-hidden shadow-hover">
+                            <div class="relative h-32">
+                                <img src="https://s.coze.cn/image/s2A3TBMcifI/" alt="概率论教材" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-2">
+                                <h3 class="font-medium text-xs mb-1 line-clamp-2">概率论与数理统计 浙大版 全新</h3>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-blue-primary font-semibold text-sm">¥75</span>
+                                    <span class="text-xs text-gray-500">已浏览 62</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 推荐商品4 -->
+                        <div class="bg-white rounded-xl shadow-card overflow-hidden shadow-hover">
+                            <div class="relative h-32">
+                                <img src="https://s.coze.cn/image/B-TicbRocow/" alt="大学英语教材" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-2">
+                                <h3 class="font-medium text-xs mb-1 line-clamp-2">大学英语1-4册 全套 八成新</h3>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-blue-primary font-semibold text-sm">¥100</span>
+                                    <span class="text-xs text-gray-500">已浏览 88</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 消息界面 -->
+            <div id="message-page" class="hidden container mx-auto px-4 py-6">
+                <!-- 消息分类 -->
+                <div class="bg-white rounded-xl shadow-card mb-6 overflow-hidden">
+                    <div class="flex">
+                        <button class="flex-1 py-4 text-center font-medium text-blue-primary border-b-2 border-blue-primary">
+                            聊天消息
+                        </button>
+                        <button class="flex-1 py-4 text-center font-medium text-gray-500 border-b-2 border-transparent">
+                            系统消息
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 聊天消息列表 -->
+                <div class="space-y-4">
+                    <!-- 聊天消息1 -->
+                    <div class="bg-white rounded-xl shadow-card p-4 shadow-hover">
+                        <div class="flex items-center">
+                            <div class="relative w-12 h-12 rounded-full overflow-hidden mr-4">
+                                <img src="https://s.coze.cn/image/ERG9yvzZOOk/" alt="用户头像" class="w-full h-full object-cover">
+                                <span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-center mb-1">
+                                    <h3 class="font-medium text-sm truncate">王同学</h3>
+                                    <span class="text-xs text-gray-500">10:30</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">你好，请问那本大学物理教材还在吗？我想要购买</p>
+                            </div>
+                            <div class="ml-4">
+                                <span class="w-5 h-5 rounded-full bg-blue-primary text-white text-xs flex items-center justify-center">2</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 聊天消息2 -->
+                    <div class="bg-white rounded-xl shadow-card p-4 shadow-hover">
+                        <div class="flex items-center">
+                            <div class="relative w-12 h-12 rounded-full overflow-hidden mr-4">
+                                <img src="https://s.coze.cn/image/eUXd3zLjfdc/" alt="用户头像" class="w-full h-full object-cover">
+                                <span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-center mb-1">
+                                    <h3 class="font-medium text-sm truncate">张同学</h3>
+                                    <span class="text-xs text-gray-500">昨天</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">好的，那我们明天下午三点在图书馆门口见面吧</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 聊天消息3 -->
+                    <div class="bg-white rounded-xl shadow-card p-4 shadow-hover">
+                        <div class="flex items-center">
+                            <div class="relative w-12 h-12 rounded-full overflow-hidden mr-4">
+                                <img src="https://s.coze.cn/image/vkQS4LOyZCo/" alt="用户头像" class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-center mb-1">
+                                    <h3 class="font-medium text-sm truncate">刘同学</h3>
+                                    <span class="text-xs text-gray-500">3天前</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">谢谢你的笔记本电脑，使用很流畅，性价比很高</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 聊天消息4 -->
+                    <div class="bg-white rounded-xl shadow-card p-4 shadow-hover">
+                        <div class="flex items-center">
+                            <div class="relative w-12 h-12 rounded-full overflow-hidden mr-4">
+                                <img src="https://s.coze.cn/image/BvraTolhInw/" alt="用户头像" class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-center mb-1">
+                                    <h3 class="font-medium text-sm truncate">陈同学</h3>
+                                    <span class="text-xs text-gray-500">一周前</span>
+                                </div>
+                                <p class="text-xs text-gray-600 truncate">不好意思，我已经买到了，谢谢</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 个人中心界面 -->
+            <div id="profile-page" class="hidden container mx-auto px-4 py-6">
+                <!-- 用户信息 -->
+                <div class="bg-white rounded-xl shadow-card p-6 mb-6">
+                    <div class="flex items-center">
+                        <div class="w-20 h-20 rounded-full overflow-hidden mr-6">
+                            <img src="https://s.coze.cn/image/kmErvt9EP2Q/" alt="用户头像" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center mb-2">
+                                <h2 class="text-xl font-semibold mr-3">林同学</h2>
+                                <span class="bg-blue-50 text-blue-primary text-xs px-2 py-0.5 rounded-full">普通用户</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-3">物理学院 | 2021级</p>
+                            <div class="flex space-x-4">
+                                <div class="text-center">
+                                    <div class="font-semibold">12</div>
+                                    <div class="text-xs text-gray-500">发布商品</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="font-semibold">36</div>
+                                    <div class="text-xs text-gray-500">已售商品</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="font-semibold">4.9</div>
+                                    <div class="text-xs text-gray-500">卖家评分</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="bg-blue-50 text-blue-primary px-4 py-2 rounded-lg text-sm font-medium transition-all hover:bg-blue-100">
+                            编辑资料
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 功能入口 -->
+                <div class="bg-white rounded-xl shadow-card mb-6">
+                    <div class="grid grid-cols-4 divide-x divide-gray-100">
+                        <div class="p-4 text-center shadow-hover">
+                            <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center mx-auto mb-2">
+                                <i class="fas fa-box text-blue-primary"></i>
+                            </div>
+                            <span class="text-xs">我的发布</span>
+                        </div>
+                        <div class="p-4 text-center shadow-hover">
+                            <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center mx-auto mb-2">
+                                <i class="fas fa-shopping-cart text-blue-primary"></i>
+                            </div>
+                            <span class="text-xs">我的订单</span>
+                        </div>
+                        <div class="p-4 text-center shadow-hover">
+                            <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center mx-auto mb-2">
+                                <i class="fas fa-heart text-blue-primary"></i>
+                            </div>
+                            <span class="text-xs">我的收藏</span>
+                        </div>
+                        <div class="p-4 text-center shadow-hover">
+                            <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center mx-auto mb-2">
+                                <i class="fas fa-map-marker-alt text-blue-primary"></i>
+                            </div>
+                            <span class="text-xs">收货地址</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 功能列表 -->
+                <div class="bg-white rounded-xl shadow-card mb-6">
+                    <div class="p-4 border-b border-gray-100">
+                        <h3 class="font-medium">交易管理</h3>
+                    </div>
+                    <div class="divide-y divide-gray-100">
+                        <div class="p-4 flex items-center justify-between shadow-hover">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center mr-3">
+                                    <i class="fas fa-store text-blue-primary"></i>
+                                </div>
+                                <span class="text-sm">我是卖家</span>
+                            </div>
+                            <i class="fas fa-chevron-right text-gray-400 text-xs"></i>
+                        </div>
+                        <div class="p-4 flex items-center justify-between shadow-hover">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center mr-3">
+                                    <i class="fas fa-shopping-bag text-blue-primary"></i>
+                                </div>
+                                <span class="text-sm">我是买家</span>
+                            </div>
+                            <i class="fas fa-chevron-right text-gray-400 text-xs"></i>
+                        </div>
+                        <div class="p-4 flex items-center justify-between shadow-hover">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center mr-3">
+                                    <i class="fas fa-comment-dollar text-blue-primary"></i>
+                                </div>
+                                <span class="text-sm">我的钱包</span>
+                            </div>
+                            <i class="fas fa-chevron-right text-gray-400 text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 服务与设置 -->
+                <div class="bg-white rounded-xl shadow-card mb-6">
+                    <div class="p-4 border-b border-gray-100">
+                        <h3 class="font-medium">服务与设置</h3>
+                    </div>
+                    <div class="divide-y divide-gray-100">
+                        <div class="p-4 flex items-center justify-between shadow-hover">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center mr-3">
+                                    <i class="fas fa-headset text-blue-primary"></i>
+                                </div>
+                                <span class="text-sm">帮助与客服</span>
+                            </div>
+                            <i class="fas fa-chevron-right text-gray-400 text-xs"></i>
+                        </div>
+                        <div class="p-4 flex items-center justify-between shadow-hover">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center mr-3">
+                                    <i class="fas fa-cog text-blue-primary"></i>
+                                </div>
+                                <span class="text-sm">设置</span>
+                            </div>
+                            <i class="fas fa-chevron-right text-gray-400 text-xs"></i>
+                        </div>
+                        <div class="p-4 flex items-center justify-between shadow-hover">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center mr-3">
+                                    <i class="fas fa-sign-out-alt text-blue-primary"></i>
+                                </div>
+                                <span class="text-sm">退出登录</span>
+                            </div>
+                            <i class="fas fa-chevron-right text-gray-400 text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 底部导航栏 -->
+        <footer class="bg-white border-t border-gray-200 py-2 px-4">
+            <div class="flex justify-around">
+                <button id="nav-home" class="nav-item active flex flex-col items-center py-2">
+                    <i class="fas fa-home text-xl text-blue-primary"></i>
+                    <span class="text-xs mt-1 text-blue-primary">首页</span>
+                </button>
+                <button id="nav-category" class="nav-item flex flex-col items-center py-2">
+                    <i class="fas fa-th-large text-xl text-gray-500"></i>
+                    <span class="text-xs mt-1 text-gray-500">分类</span>
+                </button>
+                <button id="nav-publish" class="flex flex-col items-center py-2">
+                    <div class="w-12 h-12 rounded-full bg-blue-primary flex items-center justify-center -mt-4">
+                        <i class="fas fa-plus text-white text-xl"></i>
+                    </div>
+                </button>
+                <button id="nav-message" class="nav-item flex flex-col items-center py-2">
+                    <i class="fas fa-comment-dots text-xl text-gray-500"></i>
+                    <span class="text-xs mt-1 text-gray-500">消息</span>
+                </button>
+                <button id="nav-profile" class="nav-item flex flex-col items-center py-2">
+                    <i class="fas fa-user text-xl text-gray-500"></i>
+                    <span class="text-xs mt-1 text-gray-500">我的</span>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // 页面切换逻辑
+        document.addEventListener('DOMContentLoaded', function() {
+            // 登录按钮点击事件
+            const loginButton = document.querySelector('#login-page button');
+            if (loginButton) {
+                loginButton.addEventListener('click', function() {
+                    document.getElementById('login-page').classList.add('hidden');
+                    document.getElementById('main-content').classList.remove('hidden');
+                    document.getElementById('home-page').classList.remove('hidden');
+                });
+            }
+            
+            // 底部导航栏切换
+            const navButtons = [
+                { id: 'nav-home', page: 'home-page' },
+                { id: 'nav-category', page: 'category-page' },
+                { id: 'nav-publish', page: 'publish-page' },
+                { id: 'nav-message', page: 'message-page' },
+                { id: 'nav-profile', page: 'profile-page' }
+            ];
+            
+            navButtons.forEach(item => {
+                const button = document.getElementById(item.id);
+                if (button) {
+                    button.addEventListener('click', function() {
+                        // 隐藏所有页面
+                        const pages = ['home-page', 'category-page', 'publish-page', 'product-detail-page', 'message-page', 'profile-page'];
+                        pages.forEach(page => {
+                            document.getElementById(page).classList.add('hidden');
+                        });
+                        
+                        // 显示当前页面
+                        document.getElementById(item.page).classList.remove('hidden');
+                        
+                        // 更新导航栏状态
+                        document.querySelectorAll('.nav-item').forEach(navItem => {
+                            navItem.classList.remove('active');
+                            const icon = navItem.querySelector('i');
+                            const text = navItem.querySelector('span');
+                            if (icon) icon.classList.remove('text-blue-primary');
+                            if (text) text.classList.remove('text-blue-primary');
+                            if (icon) icon.classList.add('text-gray-500');
+                            if (text) text.classList.add('text-gray-500');
+                        });
+                        
+                        if (item.id !== 'nav-publish') {
+                            this.classList.add('active');
+                            const icon = this.querySelector('i');
+                            const text = this.querySelector('span');
+                            if (icon) icon.classList.remove('text-gray-500');
+                            if (text) text.classList.remove('text-gray-500');
+                            if (icon) icon.classList.add('text-blue-primary');
+                            if (text) text.classList.add('text-blue-primary');
+                        }
+                    });
+                }
+            });
+            
+            // 商品卡片点击事件 - 跳转到商品详情页
+            const productCards = document.querySelectorAll('.shadow-card.shadow-hover');
+            productCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const pages = ['home-page', 'category-page', 'publish-page', 'message-page', 'profile-page'];
+                    pages.forEach(page => {
+                        document.getElementById(page).classList.add('hidden');
+                    });
+                    document.getElementById('product-detail-page').classList.remove('hidden');
+                });
+            });
+            
+            // 图片上传预览功能
+            const imageUploads = document.querySelectorAll('.image-upload-preview');
+            imageUploads.forEach(upload => {
+                const input = upload.querySelector('input[type="file"]');
+                upload.addEventListener('click', function() {
+                    input.click();
+                });
+                
+                input.addEventListener('change', function(e) {
+                    if (e.target.files && e.target.files[0]) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            upload.innerHTML = `
+                                <img src="${e.target.result}" alt="预览图" class="w-full h-full object-cover">
+                                <div class="remove-image">
+                                    <i class="fas fa-times"></i>
+                                </div>
+                            `;
+                            upload.classList.add('has-image');
+                            
+                            // 添加删除图片功能
+                            const removeBtn = upload.querySelector('.remove-image');
+                            removeBtn.addEventListener('click', function(e) {
+                                e.stopPropagation();
+                                upload.innerHTML = `
+                                    <input type="file" class="hidden" accept="image/*">
+                                    <i class="fas fa-plus text-gray-400"></i>
+                                `;
+                                upload.classList.remove('has-image');
+                                
+                                // 重新绑定事件
+                                const newInput = upload.querySelector('input[type="file"]');
+                                upload.addEventListener('click', function() {
+                                    newInput.click();
+                                });
+                                
+                                newInput.addEventListener('change', input.onchange);
+                            });
+                        };
+                        reader.readAsDataURL(e.target.files[0]);
+                    }
+                });
+            });
+            
+            // 返回按钮功能（在商品详情页）
+            const backButton = document.createElement('button');
+            backButton.className = 'fixed top-4 left-4 w-10 h-10 rounded-full bg-white/80 shadow-md flex items-center justify-center z-20';
+            backButton.innerHTML = '<i class="fas fa-arrow-left text-blue-primary"></i>';
+            backButton.style.display = 'none';
+            document.body.appendChild(backButton);
+            
+            backButton.addEventListener('click', function() {
+                document.getElementById('product-detail-page').classList.add('hidden');
+                document.getElementById('home-page').classList.remove('hidden');
+                this.style.display = 'none';
+                
+                // 更新导航栏状态
+                document.querySelectorAll('.nav-item').forEach(navItem => {
+                    navItem.classList.remove('active');
+                    const icon = navItem.querySelector('i');
+                    const text = navItem.querySelector('span');
+                    if (icon) icon.classList.remove('text-blue-primary');
+                    if (text) text.classList.remove('text-blue-primary');
+                    if (icon) icon.classList.add('text-gray-500');
+                    if (text) text.classList.add('text-gray-500');
+                });
+                
+                const homeNav = document.getElementById('nav-home');
+                homeNav.classList.add('active');
+                const icon = homeNav.querySelector('i');
+                const text = homeNav.querySelector('span');
+                if (icon) icon.classList.remove('text-gray-500');
+                if (text) text.classList.remove('text-gray-500');
+                if (icon) icon.classList.add('text-blue-primary');
+                if (text) text.classList.add('text-blue-primary');
+            });
+            
+            // 监听商品详情页显示
+            const productDetailPage = document.getElementById('product-detail-page');
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.attributeName === 'class') {
+                        if (!productDetailPage.classList.contains('hidden')) {
+                            backButton.style.display = 'flex';
+                        } else {
+                            backButton.style.display = 'none';
+                        }
+                    }
+                });
+            });
+            
+            observer.observe(productDetailPage, { attributes: true });
+        });
+    </script>
+</body>
+</html>

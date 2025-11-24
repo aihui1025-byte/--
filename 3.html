@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>校园二手交易平台</title>
+<style>
+    body {
+        margin: 0;
+        font-family: "微软雅黑", sans-serif;
+        background: #f7faff;
+    }
+    header {
+        background: #1e6ee5;
+        padding: 12px;
+        color: #fff;
+        text-align: center;
+        font-size: 20px;
+        font-weight: bold;
+    }
+    .search-bar {
+        margin: 10px;
+        display: flex;
+        gap: 10px;
+    }
+    .search-bar input {
+        flex: 1;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+    }
+    .container {
+        padding: 10px;
+    }
+
+    /* 商品卡片 */
+    .card {
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 15px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .card img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+    }
+    .card-info {
+        padding: 10px;
+    }
+    .card-info h3 {
+        margin: 5px 0;
+        font-size: 18px;
+    }
+    .card-info p {
+        margin: 3px 0;
+        color: gray;
+        font-size: 14px;
+    }
+
+    /* 底部导航栏 */
+    nav {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        background: #fff;
+        display: flex;
+        justify-content: space-around;
+        border-top: 1px solid #ddd;
+        padding: 10px 0;
+    }
+    nav div {
+        text-align: center;
+        font-size: 14px;
+        cursor: pointer;
+    }
+    nav div:hover {
+        color: #1e6ee5;
+    }
+
+    /* 隐藏界面 */
+    .page {
+        display: none;
+        padding-bottom: 60px;
+    }
+    .active {
+        display: block;
+    }
+
+    /* 分类 */
+    .category li {
+        list-style: none;
+        padding: 12px;
+        background: white;
+        margin: 8px 0;
+        border-radius: 8px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        cursor: pointer;
+    }
+
+    /* 发布界面 */
+    .form-group {
+        margin-bottom: 12px;
+    }
+    .form-group input, .form-group textarea, .form-group select {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+    .submit-btn {
+        width: 100%;
+        padding: 12px;
+        background: #1e6ee5;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        margin-top: 10px;
+        font-size: 16px;
+    }
+</style>
+</head>
+<body>
+
+<header>校园二手交易平台</header>
+
+<!-- 首页 -->
+<div class="page active" id="home">
+    <div class="search-bar">
+        <input type="text" placeholder="搜索电子产品/书籍/自行车…" />
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <img src="https://picsum.photos/400/300?random=1">
+            <div class="card-info">
+                <h3>二手 iPad Air</h3>
+                <p>¥1200 · 东区17栋</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://picsum.photos/400/300?random=2">
+            <div class="card-info">
+                <h3>《高数》教材</h3>
+                <p>¥15 · 西区5栋</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://picsum.photos/400/300?random=3">
+            <div class="card-info">
+                <h3>自行车 九成新</h3>
+                <p>¥260 · 北区2号楼</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 分类 -->
+<div class="page" id="category">
+    <ul class="category container">
+        <li>教材教辅（按专业/年级）</li>
+        <li>电子产品（平板/手机/耳机）</li>
+        <li>自行车 & 电动车</li>
+        <li>宿舍好物（水壶/台灯/收纳）</li>
+        <li>运动器材（篮球/羽毛球/健身装备）</li>
+        <li>服饰鞋包</li>
+        <li>兴趣装备（相机/吉他/画具）</li>
+    </ul>
+</div>
+
+<!-- 发布 -->
+<div class="page" id="publish">
+    <div class="container">
+
+        <h3>发布二手商品</h3>
+
+        <div class="form-group">
+            <label>物品名称</label>
+            <input type="text" placeholder="例如：iPad、山地车、数学教材">
+        </div>
+
+        <div class="form-group">
+            <label>价格</label>
+            <input type="number" placeholder="请输入价格">
+        </div>
+
+        <div class="form-group">
+            <label>分类</label>
+            <select>
+                <option>电子产品</option>
+                <option>自行车/电动车</option>
+                <option>教材教辅</option>
+                <option>宿舍好物</option>
+                <option>运动器材</option>
+                <option>服饰鞋包</option>
+                <option>兴趣装备</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <labe
+            l>宿舍区</label>
+            <select>
+                <option>东区</option>
+                <option>西区</option>
+                <option>南区</option>
+                <option>北区</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>物品描述</label>
+            <textarea rows="4" placeholder="写清楚新旧程度、使用时间、是否有瑕疵等"></textarea>
+        </div>
+
+        <button class="submit-btn">发布商品</button>
+    </div>
+</div>
+
+<!-- 消息 -->
+<div class="page" id="message">
+    <div class="container">
+        <h3>消息中心</h3>
+        <p>• 系统消息：交易提醒、审核通知</p>
+        <p>• 聊天消息：你与买家/卖家的沟通将在这里显示</p>
+    </div>
+</div>
+
+<!-- 个人中心 -->
+<div class="page" id="mine">
+    <div class="container">
+        <h3>个人中心</h3>
+        <p>我的发布</p>
+        <p>我的收藏</p>
+        <p>我的订单</p>
+        <p>交易评价</p>
+        <p>信用分：良好</p>
+        <p>设置</p>
+    </div>
+</div>
+
+<!-- 底部导航栏 -->
+<nav>
+    <div onclick="show('home')">首页</div>
+    <div onclick="show('category')">分类</div>
+    <div onclick="show('publish')">发布</div>
+    <div onclick="show('message')">消息</div>
+    <div onclick="show('mine')">我的</div>
+</nav>
+
+<script>
+function show(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+</script>
+
+</body>
+</html>

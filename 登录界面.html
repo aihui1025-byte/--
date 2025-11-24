@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>校园二手交易平台 - 登录</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        background: #F5F7FB;
+    }
+
+    /* 顶部LOGO区域 */
+    .header {
+        text-align: center;
+        padding: 60px 20px 20px;
+        color: #3A6FF8;
+    }
+    .header h1 {
+        margin: 10px 0 0;
+        font-size: 26px;
+        font-weight: 600;
+    }
+    .subtitle {
+        color: #6C7B9A;
+        font-size: 14px;
+        margin-top: 4px;
+    }
+
+    /* 登录框 */
+    .login-box {
+        width: 86%;
+        margin: 20px auto;
+        background: #fff;
+        border-radius: 18px;
+        padding: 25px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+    }
+
+    /* 输入框 */
+    .input-group {
+        margin-bottom: 20px;
+    }
+    .input-group label {
+        display: block;
+        font-size: 14px;
+        margin-bottom: 6px;
+        color: #3A6FF8;
+    }
+    .input-group input {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #D4DCED;
+        border-radius: 12px;
+        background: #F8FAFF;
+        outline: none;
+        font-size: 15px;
+    }
+
+    /* 登录按钮 */
+    .btn {
+        background: #3A6FF8;
+        color: #fff;
+        width: 100%;
+        padding: 16px;
+        font-size: 16px;
+        border-radius: 12px;
+        border: none;
+        margin-top: 10px;
+        cursor: pointer;
+    }
+    .btn:hover {
+        background: #2E5FE7;
+    }
+
+    /* 注册/忘记密码 */
+    .options {
+        margin-top: 16px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+    }
+    .options a {
+        color: #3A6FF8;
+        text-decoration: none;
+    }
+
+    /* 第三方登录 */
+    .third-login-title {
+        text-align: center;
+        color: #6C7B9A;
+        margin: 30px 0 10px;
+        font-size: 14px;
+    }
+
+    .third-login {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-bottom: 40px;
+    }
+    .third-login img {
+        width: 50px;
+        cursor: pointer;
+    }
+
+</style>
+</head>
+
+<body>
+
+<!-- header -->
+<div class="header">
+    <img src="https://img.icons8.com/fluency/96/school-building.png" alt="Logo">
+    <h1>校园二手交易平台</h1>
+    <div class="subtitle">让闲置流转，让资源循环</div>
+</div>
+
+<!-- 登录框 -->
+<div class="login-box">
+    <div class="input-group">
+        <label>学号</label>
+        <input type="text" placeholder="请输入学号">
+    </div>
+
+    <div class="input-group">
+        <label>密码</label>
+        <input type="password" placeholder="请输入密码">
+    </div>
+
+    <button class="btn">登录</button>
+
+    <div class="options">
+        <a href="#">忘记密码？</a>
+        <a href="#">注册账号</a>
+    </div>
+</div>
+
+<!-- 第三方登录 -->
+<div class="third-login-title">—— 其他登录方式 ——</div>
+
+<div class="third-login">
+    <img src="https://img.icons8.com/color/96/weixing.png" alt="微信登录">
+    <img src="https://img.icons8.com/color/96/qq.png" alt="QQ登录">
+    <img src="https://img.icons8.com/color/96/barcode-scanner.png" alt="校园卡扫码">
+</div>
+
+</body>
+</html>

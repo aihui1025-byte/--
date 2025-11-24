@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>翔</title>
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+        }
+
+        /* 顶部的样式 */
+        .demo_top {
+            width: 100%;
+            height: 70px;
+            display: flex;
+            font-size: 13px;
+
+        }
+
+        .demo_center {
+            width: 800px;
+            height: 600px;
+            margin: auto;
+
+        }
+
+        .top_left {
+            flex: 1;
+
+            display: flex;
+            align-items: center;
+        }
+
+        .top_right {
+            flex: 1;
+            display: flex;
+            /* align-itenms控制上下移动 */
+            align-items: center;
+            /* justify-content控制左右移动 */
+            justify-content: flex-end;
+
+        }
+
+        /* 控制文字本身 */
+        .top_left_data {
+            margin: 0px 15px;
+        }
+
+        .top_left_data_a {
+            /* a标签里面的文字，默认为蓝色，改变颜色*/
+            color: #000;
+            /* 去除下划线 */
+            text-decoration: none;
+        }
+
+        .top_left_data_a:hover {
+            color: rgb(19, 75, 173);
+            /* 箭头变手指 */
+            cursor: pointer;
+        }
+
+        .top_right_title:hover {
+            color: #193ce9;
+            cursor: pointer;
+        }
+
+        .top_right_bot {
+            margin: 0px 15px;
+            padding: 5px 7px;
+            /* 文字颜色 */
+            color-scheme: #070707;
+            /* 背景颜色 */
+            background-color: #52a0f4;
+            /* 边框 */
+            border: none;
+            /* 设置边框的样式 */
+            border-radius: 7px;
+        }
+
+        .center_logo {
+            width: 300px;
+            height: 140px;
+
+            margin: auto;
+        }
+
+        /* 图片本身 */
+        .center_logo_img {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* 输入框部分 */
+        .center_value {
+            width: 100%;
+            height: 90px;
+            position: relative;
+
+        }
+
+        /* 输入框本身的样式 */
+        .center_value_text {
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            border: 1px solid #1e42f7;
+        }
+
+        /* 输入框里面的按钮 */
+        .center_value_bot {
+            position: absolute;
+            right: 10px;
+            bottom: 10px;
+            /* 按钮宽高 内边距来设置 */
+            padding: 10px 20px;
+            /* 去除边框 */
+            border: none;
+            /* 去除四个角 */
+            border-radius: 13px;
+            /* 背景颜色 */
+            background-color: #1e42f7;
+            /* 文字颜色 */
+            color: antiquewhite;
+            /* 文字加粗 */
+            font-weight: 700;
+            /* 设置文字大小 */
+            font-size: 18px;
+        }
+
+        /* 热搜部分 */
+        .center_rs {
+            width: 100%;
+            height: 280px;
+
+            display: flex;
+        }
+
+        /* 热搜框左边 */
+        .center_rs_left {
+            height: 100%;
+            flex: 1;
+        }
+
+        /* 热搜框右边 */
+        .center_rs_right {
+            height: 100%;
+            flex: 1;
+
+        }
+
+        /* 热搜框左边部分的内容 */
+        .center_rs_data {
+            margin: 30px 0px;
+        }
+
+        .center_rs_data_a {
+            text-decoration: none;
+        }
+
+        .center_rs_topic:hover {
+            color: #1e42f7;
+            cursor: pointer;
+        }
+
+        /* 改文字的颜色 */
+        .center_rs_topic {
+            color: #000;
+
+        }
+
+        .center_rs_order {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 最外层 -->
+    <div class="demo">
+        <!-- 导航栏 -->
+        <div class="demo_top">
+            <!-- 导航栏左边 -->
+            <div class="top_left">
+                <div class="top_left_data">
+                    <a href="https://news.cctv.com/ " target="_blank" class="top_left_data_a">新闻</a>
+                </div>
+                <div class="top_left_data">
+                    <a href="https://ditu.amap.com/" target="_blank" class="top_left_data_a">地图</a>
+                </div>
+                <div class="top_left_data">
+                    <a href="https://tieba.baidu.com/" target="_blank" class="top_left_data_a">贴吧</a>
+                </div>
+                <div class="top_left_data">
+                    <a href="https://v.qq.com/" targrt="_blank" class="top_left_data_a">视频</a>
+                </div>
+                <div class="top_left_data">
+                    <a href="https://haowallpaper.com/" target="_blank" class="top_left_data_a">图片</a>
+                </div>
+                <div class="top_left_data">
+                    <a href="https://pan.baidu.com/" target="_blank" class="top_left_data_a">网盘</a>
+                </div>
+
+            </div>
+            <!-- 导航栏右边 -->
+            <div class="top_right">
+                <div class="top_right_title">设置</div>
+                <button class="top_right_bot">登录</button>
+            </div>
+        </div>
+        <!-- 中间内容 -->
+        <div class="demo_center">
+            <!-- logo部分 -->
+            <div class="center_logo">
+                <img src="logo.png" alt="" class="center_logo_img">
+            </div>
+            <!-- 输入框部分 ，父亲要相对定位限制儿子的移动范围-->
+            <div class="center_value">
+                <!-- 输入框本身 -->
+                <input type="text" class="center_value_text">
+                <!-- 按钮 ，儿子要绝对定位才能移动-->
+                <button class="center_value_bot">百度一下</button>
+            </div>
+            <!-- 热搜部分 -->
+            <div class="center_rs">
+                <!-- 热搜左边部分 -->
+                <div class="center_rs_left">
+                    <div class="center_rs_data">
+                        <span class="center_rs_order">1</span>
+                        <a href="https://baijiahao.baidu.com/s?id=1848550149540385510&wfr=spider&for=pc" target="_blank"
+                            class="center_rs_data_a">
+                             <span class="center_rs_topic">两部门:不允许城镇居民到农村买农房</span></a>
+                    </div>
+                    <div class="center_rs_data">
+                        <span class="center_rs_order">2</span>
+                        <a href="https://baijiahao.baidu.com/s?id=1848629292430109587" target="_blank"
+                            class="center_rs_data_a"> 
+                            <span class="center_rs_topic">人民日报批“表演式忙碌”</span></a>
+                    </div>
+                    <div class="center_rs_data">
+                        <span class="center_rs_order">3</span>
+                        <a href="https://www.shaoxing.com.cn/p/3386398.html" target="_blank"
+                            class="center_rs_data_a"> 
+                            <span class="center_rs_topic">试戴金镯10秒被索赔1000</span></a>
+                        
+                    </div>
+                    <div class="center_rs_data">
+                        <span class="center_rs_order">4</span>
+                        <a href="https://baijiahao.baidu.com/s?id=1848651508314383322&wfr=spider&for=pc" target="_blank"
+                            class="center_rs_data_a"> 
+                            <span class="center_rs_topic">相亲第2天闪婚 妻子考驾照一去不回</span></a>
+                        
+                    </div>
+                </div>
+                <!-- 热搜右边部分 -->
+                <div class="center_rs_right">
+                    <div class="center_rs_data">
+                        <span class="center_rs_order">5</span>
+                        <a href="https://news.cctv.com/2025/11/13/ARTIm0B3wNYatqp4mHeWNnMY251113.shtml" target="_blank"
+                            class="center_rs_data_a">
+                             <span class="center_rs_topic">净网:网民散布买卖儿童器官谣言被罚</span></a>
+                        
+                    </div>
+                    <div class="center_rs_data">
+                        <span class="center_rs_order">6</span>
+                        <a href="https://baijiahao.baidu.com/s?id=1848636814683268965&wfr=spider&for=pc" target="_blank"
+                            class="center_rs_data_a"> 
+                            <span class="center_rs_topic">10小时打了25个电话 民警急了</span></a>
+                        
+                    </div>
+                    <div class="center_rs_data">
+                        <span class="center_rs_order">7</span>
+                        <a href="https://baijiahao.baidu.com/s?id=1848746407726513367" target="_blank"
+                             class="center_rs_data_a">
+                              <span class="center_rs_topic">冷美人回应强制退赛:不甘心</span></a>
+                    </div>
+                    <div class="center_rs_data">
+                        <span class="center_rs_order">8</span>
+                        <a href="https://baijiahao.baidu.com/s?id=1848628379276284613&wfr=spider&for=pc" target="_blank"
+                             class="center_rs_data_a"> 
+                             <span class="center_rs_topic">泰国国王“历史性”来华访问</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>校园二手交易平台 - 首页</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        background: #F5F7FB;
+    }
+
+    /* 顶部搜索栏 */
+    .top-bar {
+        position: sticky;
+        top: 0;
+        background: #ffffff;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        z-index: 10;
+    }
+    .search-box {
+        flex: 1;
+        background: #F1F4FF;
+        padding: 12px;
+        border-radius: 12px;
+        border: 1px solid #D4DCED;
+        display: flex;
+        align-items: center;
+    }
+    .search-box input {
+        border: none;
+        background: transparent;
+        flex: 1;
+        outline: none;
+        font-size: 14px;
+        color: #333;
+    }
+
+    /* 轮播图 */
+    .banner-area {
+        margin: 16px;
+    }
+    .banner {
+        width: 100%;
+        height: 150px;
+        background: linear-gradient(135deg, #3A6FF8, #6B9BFF);
+        border-radius: 16px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 22px;
+        font-weight: 600;
+    }
+
+    /* 分类入口 */
+    .category-grid {
+        margin: 10px 0;
+        padding: 10px 16px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        text-align: center;
+    }
+    .category-item img {
+        width: 50px;
+        margin-bottom: 8px;
+    }
+    .category-item div {
+        font-size: 13px;
+        color: #3A6FF8;
+    }
+
+    /* 推荐商品流 */
+    .goods-title {
+        padding-left: 16px;
+        margin: 10px 0 6px;
+        font-size: 15px;
+        color: #333;
+        font-weight: 600;
+    }
+
+    .goods-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 16px;
+        padding: 0 16px 80px;
+    }
+    .goods-card {
+        background: #fff;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        transition: 0.2s;
+        cursor: pointer;
+    }
+    .goods-card:hover {
+        transform: translateY(-4px);
+    }
+    .goods-card img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+    }
+    .goods-info {
+        padding: 10px;
+    }
+    .goods-title-text {
+        font-size: 14px;
+        color: #333;
+        height: 38px;
+        overflow: hidden;
+    }
+    .goods-price {
+        margin-top: 4px;
+        color: #FF6A48;
+        font-weight: bold;
+        font-size: 16px;
+    }
+    .seller-info {
+        font-size: 12px;
+        color: #8C9EC9;
+        margin-top: 4px;
+    }
+
+    /* 底部导航栏 */
+    .nav-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 60px;
+        background: #ffffff;
+        box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        font-size: 13px;
+    }
+    .nav-item {
+        text-align: center;
+        color: #3A6FF8;
+        font-weight: 500;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- 顶部 -->
+<div class="top-bar">
+    <div class="search-box">
+        <input type="text" placeholder="搜索教材、自行车、数码、宿舍好物...">
+    </div>
+</div>
+
+<!-- 轮播 Banner -->
+<div class="banner-area">
+    <div class="banner">校园二手 · 高效便捷</div>
+</div>
+
+<!-- 分类入口 -->
+<div class="category-grid">
+    <div class="category-item">
+        <img src="https://img.icons8.com/color/96/books.png">
+        <div>教材教辅</div>
+    </div>
+    <div class="category-item">
+        <img src="https://img.icons8.com/color/96/laptop.png">
+        <div>电子产品</div>
+    </div>
+    <div class="category-item">
+        <img src="https://img.icons8.com/color/96/room.png">
+        <div>宿舍好物</div>
+    </div>
+    <div class="category-item">
+        <img src="https://img.icons8.com/color/96/bicycle.png">
+        <div>自行车</div>
+    </div>
+    <div class="category-item">
+        <img src="https://img.icons8.com/color/96/boxing.png">
+        <div>运动器材</div>
+    </div>
+    <div class="category-item">
+        <img src="https://img.icons8.com/color/96/cosmetics.png">
+        <div>服饰鞋包</div>
+    </div>
+    <div class="category-item">
+        <img src="https://img.icons8.com/color/96/camera.png">
+        <div>兴趣装备</div>
+    </di
